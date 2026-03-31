@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J'Teme Howell — Houston Sports Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #090d18;
+    --surface: #0f1525;
+    --surface2: #162030;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0ede8;
+    --muted: #7a7880;
+    --accent: #e86a1a;
+    --accent2: #c44f2a;
+    --texans: #03202f;
+    --texans-red: #c41230;
+    --astros: #002d62;
+    --astros-orange: #eb6e1f;
+    --dynamo: #f7941d;
+    --dash: #d4003f;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(9,13,24,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #090d18 !important;
+    padding: 0.45rem 1.25rem;
+    border-radius: 3px;
+    font-weight: 600 !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-rings {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+  }
+  .ring-1 { width: 500px; height: 500px; }
+  .ring-2 { width: 750px; height: 750px; border-color: rgba(255,255,255,0.04); }
+  .ring-3 { width: 1000px; height: 1000px; border-color: rgba(255,255,255,0.025); }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .hero h1 span {
+    display: block;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #090d18;
+    padding: 0.85rem 2.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    padding: 0.85rem 2.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+
+  /* TEAMS TICKER */
+  .teams-strip {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 4rem;
+    animation: ticker 22s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .ticker-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 3rem;
+    color: var(--text);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-stat-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem 1.75rem;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 0.25rem;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* SKILLS */
+  .skills-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    max-width: 100%;
+    padding: 6rem 2rem;
+  }
+
+  .skills-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--surface2); }
+
+  .skill-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .skill-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* EXPERIENCE */
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+
+  .exp-left .exp-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .exp-left .exp-company {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .exp-right h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .exp-right p {
+    font-size: 0.93rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+
+  /* TEAMS TARGET */
+  .teams-section {
+    background: linear-gradient(180deg, var(--bg) 0%, #0a1020 100%);
+    max-width: 100%;
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .teams-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .team-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+
+  .team-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border2);
+  }
+
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .team-card.texans { background: rgba(3,32,47,0.5); }
+  .team-card.texans::before { background: var(--texans-red); }
+
+  .team-card.astros { background: rgba(0,45,98,0.4); }
+  .team-card.astros::before { background: var(--astros-orange); }
+
+  .team-card.dynamo { background: rgba(30,25,10,0.6); }
+  .team-card.dynamo::before { background: var(--dynamo); }
+
+  .team-card.dash { background: rgba(45,5,20,0.5); }
+  .team-card.dash::before { background: var(--dash); }
+
+  .team-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.25rem;
+    color: var(--text);
+  }
+
+  .team-league {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .team-pitch {
+    font-size: 0.88rem;
+    color: rgba(240,237,232,0.65);
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    text-align: center;
+    padding: 8rem 2rem;
+    background: var(--surface);
+    max-width: 100%;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .contact-inner .section-title {
+    font-size: clamp(3rem, 6vw, 5rem);
+  }
+
+  .contact-inner p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;margin-right:8px;">
+      <rect width="100" height="100" rx="8" fill="#090d18"/>
+      <polygon points="50,8 84,32 71,72 29,72 16,32" fill="none" stroke="#e86a1a" stroke-width="1" opacity="0.55"/>
+      <ellipse cx="50" cy="44" rx="38" ry="11" fill="none" stroke="#e86a1a" stroke-width="0.7" opacity="0.18" transform="rotate(-18,50,44)"/>
+      <circle cx="74" cy="28" r="2" fill="#e86a1a" opacity="0.65"/>
+      <circle cx="50" cy="44" r="22" fill="#0f1525"/>
+      <circle cx="50" cy="44" r="22" fill="none" stroke="#e86a1a" stroke-width="1" opacity="0.5"/>
+      <!-- J moved right, closer to H -->
+      <line x1="36" y1="33" x2="46" y2="33" stroke="#f0ede8" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="41" y1="33" x2="41" y2="48" stroke="#f0ede8" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M41,48 Q41,55 35,55 Q29,55 29,49" fill="none" stroke="#f0ede8" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- H tight to J -->
+      <line x1="50" y1="33" x2="50" y2="57" stroke="#e86a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="62" y1="33" x2="62" y2="57" stroke="#e86a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="50" y1="45" x2="62" y2="45" stroke="#e86a1a" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <span style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.12em;color:var(--accent);font-size:1.1rem;">J'Teme Howell</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#teams">Teams</a></li>
+    <li><a href="#industry">Industry</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-rings">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+  </div>
+
+  <div class="fade-up" style="margin-bottom:1.5rem;">
+    <svg width="90" height="90" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" rx="12" fill="#090d18"/>
+      <polygon points="50,8 84,32 71,72 29,72 16,32" fill="none" stroke="#e86a1a" stroke-width="1" opacity="0.55"/>
+      <ellipse cx="50" cy="44" rx="38" ry="11" fill="none" stroke="#e86a1a" stroke-width="0.7" opacity="0.18" transform="rotate(-18,50,44)"/>
+      <circle cx="74" cy="28" r="2.2" fill="#e86a1a" opacity="0.65"/>
+      <circle cx="50" cy="44" r="22" fill="#0f1525"/>
+      <circle cx="50" cy="44" r="22" fill="none" stroke="#e86a1a" stroke-width="1" opacity="0.5"/>
+      <!-- J moved right, closer to H -->
+      <line x1="36" y1="33" x2="46" y2="33" stroke="#f0ede8" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="41" y1="33" x2="41" y2="48" stroke="#f0ede8" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M41,48 Q41,55 35,55 Q29,55 29,49" fill="none" stroke="#f0ede8" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- H tight to J -->
+      <line x1="50" y1="33" x2="50" y2="57" stroke="#e86a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="62" y1="33" x2="62" y2="57" stroke="#e86a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="50" y1="45" x2="62" y2="45" stroke="#e86a1a" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="hero-eyebrow fade-up delay-1">Houston Professional · Aspiring Sports Industry</div>
+
+  <h1 class="fade-up delay-2">
+    J'Teme<br>
+    <span>Howell</span>
+  </h1>
+
+  <p class="hero-subtitle fade-up delay-3">
+    A community-driven educator and tech-savvy professional with a B.S. in Computer Information Systems — bringing transferable skills, Houston roots, and a passion for sports to the next chapter of my career.
+  </p>
+
+  <div class="hero-ctas fade-up delay-4">
+    <a href="#experience" class="btn-primary">View My Experience</a>
+    <a href="#contact" class="btn-ghost">Get In Touch</a>
+  </div>
+</div>
+
+<!-- TEAMS TICKER -->
+<div class="teams-strip">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="ticker-dot" style="background:#c41230"></span> Houston Texans</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#eb6e1f"></span> Houston Astros</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#f7941d"></span> Houston Dynamo</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#d4003f"></span> Houston Dash</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#ce1141"></span> Houston Rockets</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#e86a1a"></span> H-Town Sports</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#c41230"></span> Houston Texans</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#eb6e1f"></span> Houston Astros</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#f7941d"></span> Houston Dynamo</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#d4003f"></span> Houston Dash</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#ce1141"></span> Houston Rockets</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#e86a1a"></span> H-Town Sports</div>
+    <!-- Duplicated for seamless loop -->
+    <div class="ticker-item"><span class="ticker-dot" style="background:#c41230"></span> Houston Texans</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#eb6e1f"></span> Houston Astros</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#f7941d"></span> Houston Dynamo</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#d4003f"></span> Houston Dash</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#ce1141"></span> Houston Rockets</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#e86a1a"></span> H-Town Sports</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#c41230"></span> Houston Texans</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#eb6e1f"></span> Houston Astros</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#f7941d"></span> Houston Dynamo</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#d4003f"></span> Houston Dash</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#ce1141"></span> Houston Rockets</div>
+    <div class="ticker-item"><span class="ticker-dot" style="background:#e86a1a"></span> H-Town Sports</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <div class="about-grid">
+    <div class="about-stat-stack">
+      <div class="stat-card">
+        <div class="stat-number">HTX</div>
+        <div class="stat-label">Based in Houston, TX</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" style="font-size:1.6rem; line-height:1.15;">B.S. CIS</div>
+        <div class="stat-label" style="margin-bottom:0.75rem;">Computer Information Systems</div>
+        <div style="font-size:0.78rem; color:var(--muted); line-height:1.7; border-top:1px solid var(--border); padding-top:0.75rem;">
+          <div style="color:var(--text); font-size:0.82rem; margin-bottom:0.4rem; letter-spacing:0.04em;">East Texas A&M University</div>
+          <div style="margin-bottom:0.5rem;">Graduated 2021 · Formerly Texas A&M Commerce</div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.6rem;">
+            <span style="background:rgba(232,106,26,0.1); color:var(--accent); font-size:0.67rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:2px;">Database Systems</span>
+            <span style="background:rgba(232,106,26,0.1); color:var(--accent); font-size:0.67rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:2px;">Systems Analysis</span>
+            <span style="background:rgba(232,106,26,0.1); color:var(--accent); font-size:0.67rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:2px;">Business Intelligence</span>
+            <span style="background:rgba(232,106,26,0.1); color:var(--accent); font-size:0.67rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:2px;">Project Management</span>
+            <span style="background:rgba(232,106,26,0.1); color:var(--accent); font-size:0.67rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:2px;">Web Technologies</span>
+          </div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" style="font-size:1.3rem; line-height:1.2;">PSM I™</div>
+        <div class="stat-label" style="margin-bottom:0.75rem;">Professional Scrum Master</div>
+        <div style="font-size:0.78rem; color:var(--muted); line-height:1.7; border-top:1px solid var(--border); padding-top:0.75rem;">
+          <div style="color:var(--text); font-size:0.82rem; margin-bottom:0.4rem; letter-spacing:0.04em;">Scrum.org · Certified 2022</div>
+          <div style="margin-bottom:0.5rem;">Agile project delivery & cross-team facilitation</div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.6rem;">
+            <span style="background:rgba(232,106,26,0.1); color:var(--accent); font-size:0.67rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:2px;">Scrum Framework</span>
+            <span style="background:rgba(232,106,26,0.1); color:var(--accent); font-size:0.67rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:2px;">Agile Methodology</span>
+            <span style="background:rgba(232,106,26,0.1); color:var(--accent); font-size:0.67rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:2px;">Sprint Planning</span>
+            <span style="background:rgba(232,106,26,0.1); color:var(--accent); font-size:0.67rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:2px;">Team Facilitation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-title">Built for<br>H-Town</div>
+      <p>
+        A Houston-based professional who blends <strong>people-first communication</strong> with a <strong>technology-grounded foundation</strong>. Holding a B.S. in Computer Information Systems (East Texas A&M, 2021) and a <strong>Professional Scrum Master™ I certification</strong> from Scrum.org (2022), the technical background covers database management, systems analysis, business intelligence, agile project delivery, and web technologies — skills that translate directly into how modern sports organizations operate.
+      </p>
+      <p>
+        Currently applying that blend every day at <strong>Space Center Houston</strong> — teaching STEM concepts through robotics, 3D design and printing, and model rocketry, hosting planetarium shows for live audiences, and conducting outreaches at professional sporting events including an <strong>LPGA tournament</strong> and with the <strong>Houston Rockets</strong>.
+      </p>
+      <p>
+        Sports teams today run on data, digital platforms, and genuine community connection. This background covers all three — and Houston is home.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="skills-section" id="skills">
+  <div class="skills-inner">
+    <div class="section-label">02 — Core Skills</div>
+    <div class="section-title">What I Bring</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(232,106,26,0.12); color:var(--accent);">◈</div>
+        <h3>Community Outreach</h3>
+        <p>Conducted outreaches at professional sporting events including an LPGA tournament, Houston Rockets events, and dozens of school campuses — building meaningful community connections across Houston's sports and civic landscape.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(196,47,42,0.12); color:#e05c56;">◈</div>
+        <h3>STEM Programming</h3>
+        <p>Delivers hands-on STEM education through robotics, 3D design and printing, and model rocket launches — bringing real engineering concepts to life for students and families in classroom and field settings.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(247,148,29,0.12); color:var(--dynamo);">◈</div>
+        <h3>Live Presentation & Hosting</h3>
+        <p>Regularly hosts planetarium shows for large live audiences and leads group sessions of up to 40 — combining scripted performance, crowd engagement, and adaptable communication across diverse audience types.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(55,138,221,0.12); color:#5ba3e8;">◈</div>
+        <h3>Technology & Data Systems</h3>
+        <p>B.S. in Computer Information Systems covers database design, business intelligence, systems analysis, and web technologies — directly applicable to CRM platforms, ticketing systems, and sports analytics operations.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(212,0,63,0.12); color:var(--dash);">◈</div>
+        <h3>Fan & Guest Engagement</h3>
+        <p>Skilled at creating memorable, interactive experiences that keep audiences engaged — directly transferable to game-day activations, youth programs, and sponsor hospitality events.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(93,202,165,0.12); color:#5dcaa5;">◈</div>
+        <h3>Agile Project Management</h3>
+        <p>Certified <strong>Professional Scrum Master™ I (PSM I)</strong> via Scrum.org (2022). Skilled in agile sprint planning, backlog management, and cross-functional team facilitation — directly applicable to managing campaigns, event timelines, and technology projects within a sports organization.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">03 — Experience</div>
+  <div class="section-title">Career<br>History</div>
+  <div class="experience-list">
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-year">2023 – Present</div>
+        <div class="exp-company">Space Center Houston</div>
+      </div>
+      <div class="exp-right">
+        <h3>Educator</h3>
+        <p>Teach STEM concepts — science, technology, engineering, and mathematics — to guests of all ages both inside and outside the classroom at Houston's premier science and space museum. Hands-on programming includes <strong>robotics, 3D design and printing, and model rocket launches</strong>, bringing real-world engineering to life for students and families.</p>
+        <p>Deliver regular <strong>planetarium shows</strong> to large live audiences, requiring confident stage presence, scripted presentation, and the ability to captivate crowds — skills directly transferable to game-day hosting, fan experience, and live event production roles.</p>
+        <p>Served as an informal knowledge resource for both new hires and existing team members — sharing program knowledge, demonstrating techniques, and helping colleagues get up to speed on exhibits, shows, and outreach procedures. Recognized as a trusted peer leader within the education team.</p>
+        <p>Conducted community outreaches at <strong>professional sporting events including an LPGA tournament</strong>, as well as numerous school campuses and with the <strong>Houston Rockets</strong> — representing Space Center Houston and engaging diverse audiences across the Houston area. Facilitated high-profile events for the <strong>Young Presidents Organization (YPO)</strong>, delivering polished programming for executive-level audiences.</p>
+        <div class="exp-tags">
+          <span class="tag">STEM Education</span>
+          <span class="tag">Robotics</span>
+          <span class="tag">3D Design & Printing</span>
+          <span class="tag">Model Rocketry</span>
+          <span class="tag">Planetarium Shows</span>
+          <span class="tag">LPGA Outreach</span>
+          <span class="tag">Houston Rockets</span>
+          <span class="tag">School Outreach</span>
+          <span class="tag">YPO Events</span>
+          <span class="tag">Public Speaking</span>
+          <span class="tag">Peer Training & Onboarding</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-year">2021 – 2023</div>
+        <div class="exp-company">Private Family</div>
+      </div>
+      <div class="exp-right">
+        <h3>Professional Nanny</h3>
+        <p>Managed the full daily care, scheduling, and developmental activities for children in a private household — requiring exceptional organization, dependability, and the ability to build deep trust with families. Planned and executed age-appropriate educational and enrichment activities, skills that translate directly into youth programming, game-day family experiences, and community engagement roles.</p>
+        <div class="exp-tags">
+          <span class="tag">Youth Development</span>
+          <span class="tag">Scheduling & Planning</span>
+          <span class="tag">Family Relations</span>
+          <span class="tag">Activity Facilitation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-year">2019 – 2021</div>
+        <div class="exp-company">East Texas A&M University</div>
+      </div>
+      <div class="exp-right">
+        <h3>B.S. Computer Information Systems — Graduated 2021</h3>
+        <p>Completed a <strong>Bachelor of Science in Computer Information Systems</strong> at Texas A&M Commerce (now East Texas A&M University). Coursework covered database systems, systems analysis, business intelligence, project management, and web technologies — building the technical foundation applied across every subsequent role.</p>
+        <div class="exp-tags">
+          <span class="tag">Database Systems</span>
+          <span class="tag">Business Intelligence</span>
+          <span class="tag">Systems Analysis</span>
+          <span class="tag">Project Management</span>
+          <span class="tag">Web Technologies</span>
+          <span class="tag">Graduated 2021</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-year">2022</div>
+        <div class="exp-company">Scrum.org</div>
+      </div>
+      <div class="exp-right">
+        <h3>Professional Scrum Master™ I (PSM I)</h3>
+        <p>Earned the globally recognized <strong>Professional Scrum Master™ I</strong> certification from Scrum.org, demonstrating a thorough understanding of the Scrum framework, agile principles, and iterative project delivery. This certification is directly applicable to sports organizations managing complex, cross-functional projects — from marketing campaigns and event production to technology rollouts and community programming initiatives.</p>
+        <div class="exp-tags">
+          <span class="tag">Scrum Framework</span>
+          <span class="tag">Agile Methodology</span>
+          <span class="tag">Sprint Planning</span>
+          <span class="tag">Cross-Team Collaboration</span>
+          <span class="tag">Project Delivery</span>
+          <span class="tag">Scrum.org Certified</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-year">2015 – 2019</div>
+        <div class="exp-company">College Bookstore</div>
+      </div>
+      <div class="exp-right">
+        <h3>Customer Service Associate</h3>
+        <p>Delivered front-line customer service to a high-volume student and faculty population at a university bookstore — managing transactions, resolving issues, and maintaining a welcoming environment during peak rush periods. Gained hands-on experience with retail operations, inventory management, and point-of-sale systems that mirror the fast-paced demands of team stores, ticket windows, and fan services on game day.</p>
+        <p>Cross-trained across multiple service functions including operation of a <strong>licensed Starbucks café</strong> within the store — demonstrating adaptability, quick learning, and the versatility to step into any role as needed in a fast-paced, guest-facing environment.</p>
+        <div class="exp-tags">
+          <span class="tag">Customer Service</span>
+          <span class="tag">Retail Operations</span>
+          <span class="tag">Point-of-Sale Systems</span>
+          <span class="tag">Inventory Management</span>
+          <span class="tag">High-Volume Service</span>
+          <span class="tag">Cross-Training</span>
+          <span class="tag">Licensed Café Operations</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TEAMS TARGET -->
+<div class="teams-section" id="teams">
+  <div class="teams-inner">
+    <div class="section-label">04 — Target Organizations</div>
+    <div class="section-title">Why These<br>Teams</div>
+    <div class="teams-grid">
+
+      <div class="team-card texans">
+        <div class="team-name">Houston Texans</div>
+        <div class="team-league">NFL · NRG Stadium</div>
+        <p class="team-pitch">With a CIS background and hands-on community programming experience, I'm ready to contribute to the Texans' fan engagement, digital operations, or community relations departments — bringing both tech fluency and real people skills.</p>
+      </div>
+
+      <div class="team-card astros">
+        <div class="team-name">Houston Astros</div>
+        <div class="team-league">MLB · Daikin Park</div>
+        <p class="team-pitch">My database and business intelligence training pairs naturally with the Astros' data-driven culture. Whether in analytics support, fan experience, or operations, I bring the tools and the passion to contribute at every level.</p>
+      </div>
+
+      <div class="team-card dynamo">
+        <div class="team-name">Houston Dynamo</div>
+        <div class="team-league">MLS · Shell Energy Stadium</div>
+        <p class="team-pitch">Houston's soccer community is growing fast, and I want to be part of that growth. My outreach experience and systems background make me a strong fit for community programming, digital engagement, or front office operations.</p>
+      </div>
+
+      <div class="team-card dash">
+        <div class="team-name">Houston Dash</div>
+        <div class="team-league">NWSL · Shell Energy Stadium</div>
+        <p class="team-pitch">I believe in the power of sports to inspire communities — especially youth. My education background and tech skills would help the Dash grow their fan base, amplify their brand, and deepen their community impact across Houston.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- INDUSTRY PARTNERS -->
+<div class="teams-section" id="industry" style="border-top:1px solid var(--border);">
+  <div class="teams-inner">
+    <div class="section-label">05 — Sports Industry</div>
+    <div class="section-title">Beyond the<br>Teams</div>
+    <p style="color:var(--muted); font-size:0.95rem; max-width:600px; line-height:1.8; margin-bottom:2.5rem;">The sports ecosystem extends well beyond the franchises. These organizations power the business, education, technology, and operations side of the industry — and represent exciting opportunities to contribute from day one.</p>
+    <div class="teams-grid">
+
+      <div class="team-card" style="background:rgba(15,21,37,0.7);">
+        <div class="team-card::before" style="background:#e86a1a;"></div>
+        <div class="team-name" style="font-size:1.2rem;">Houston Sports Authority</div>
+        <div class="team-league">Sports & Events · City of Houston</div>
+        <p class="team-pitch">A natural fit for my community engagement background — the HSA drives economic development and major event strategy for Houston. My outreach experience and people skills translate directly to their mission.</p>
+      </div>
+
+      <div class="team-card" style="background:rgba(15,21,37,0.7);">
+        <div class="team-name" style="font-size:1.2rem;">TeamWork Online</div>
+        <div class="team-league">Sports Industry · Talent Platform</div>
+        <p class="team-pitch">The leading sports job platform. Connecting with TeamWork Online directly puts me in front of the entire sports industry hiring network — a strategic relationship to build early in my career transition.</p>
+      </div>
+
+      <div class="team-card" style="background:rgba(15,21,37,0.7);">
+        <div class="team-name" style="font-size:1.2rem;">VaynerSports</div>
+        <div class="team-league">Sports Agency · Marketing & Talent</div>
+        <p class="team-pitch">My tech background and communication skills align with VaynerSports' data-driven, digital-first approach to sports marketing and athlete representation.</p>
+      </div>
+
+      <div class="team-card" style="background:rgba(15,21,37,0.7);">
+        <div class="team-name" style="font-size:1.2rem;">BEST Crowd Management</div>
+        <div class="team-league">Game-Day Operations · Events</div>
+        <p class="team-pitch">Live event operations are second nature — from planetarium shows to large-scale outreaches. BEST's game-day environment is one where my adaptability and guest-first mindset would shine immediately.</p>
+      </div>
+
+      <div class="team-card" style="background:rgba(15,21,37,0.7);">
+        <div class="team-name" style="font-size:1.2rem;">IMPACT Learning Institute</div>
+        <div class="team-league">Education · Sports & Youth</div>
+        <p class="team-pitch">The intersection of education and sports is where I already live every day. IMPACT's mission aligns closely with my STEM outreach work and my passion for using sports as a vehicle for youth development.</p>
+      </div>
+
+      <div class="team-card" style="background:rgba(15,21,37,0.7);">
+        <div class="team-name" style="font-size:1.2rem;">Fevo</div>
+        <div class="team-league">Sports Tech · Ticketing & Group Sales</div>
+        <p class="team-pitch">Fevo's social ticketing platform sits right at the intersection of my CIS degree and sports passion. My technical foundation and understanding of fan behavior make this a compelling fit.</p>
+      </div>
+
+      <div class="team-card" style="background:rgba(15,21,37,0.7);">
+        <div class="team-name" style="font-size:1.2rem;">Houston Gamblers</div>
+        <div class="team-league">UFL · Houston, TX</div>
+        <p class="team-pitch">As a newer franchise in a growing league, the Gamblers represent a unique opportunity to grow with an organization from the ground up — bringing fresh energy, community connections, and a versatile skill set.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">06 — Let's Connect</div>
+    <div class="section-title">Ready to<br><span style="color:var(--accent)">Talk</span></div>
+    <p>Interested in bringing a driven, tech-savvy Houston professional to your organization? I'd love to connect and explore how my skills and passion for sports could be a great fit for your team.</p>
+    <div class="contact-links">
+      <a href="mailto:jteme.howell@gmail.com" class="btn-primary">Email Me</a>
+      <a href="https://linkedin.com/in/jthowell" target="_blank" class="btn-ghost">LinkedIn</a>
+      <a href="JH_Resume.docx" download="JTeme_Howell_Resume.docx" class="btn-ghost">Download Resume</a>
+    </div>
+    <div style="font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--muted); letter-spacing:0.1em;">
+      <a href="mailto:jteme.howell@gmail.com" style="color:var(--muted);text-decoration:none;">jteme.howell@gmail.com</a> &nbsp;·&nbsp; Houston, TX
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 J'Teme Howell</span>
+  <span>Houston, TX · Aspiring Sports Industry Professional</span>
+  <span>Built for H-Town</span>
+</footer>
+
+</body>
+</html>
